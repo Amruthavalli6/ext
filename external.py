@@ -7,6 +7,7 @@ Original file is located at
     https://colab.research.google.com/drive/1ZiscztjFWsyW9TEKxIn1RKQj26Fg9fOE
 """
 
+#rsa
 import math
 def is_prime(n):
     return n>1 and all(n%i for i in range(2,int(n**0.5)+1))
@@ -527,6 +528,7 @@ if __name__ == '__main__':
     pt = input("Enter the plaintext: ")
     mul_rounds(rounds, key, pt)
 
+#aes
 import random
 
 s_box = [
@@ -671,6 +673,7 @@ if __name__ == "__main__":
     decrypted = decrypt_block(cipher, ks)
     print("Decrypted:", decrypted)
 
+#correct openssl commands
 sudo apt remove openssl
 sudo apt-get install openssl
 openssl version
@@ -749,6 +752,7 @@ openssl verify -CAfile demoCA/cacert.pem server.crt
 openssl ca -config /etc/ssl/openssl.cnf -revoke server.crt -keyfile demoCA/private/cakey.pem -cert demoCA/cacert.pem
 # → Revokes the certificate and updates CA’s index file
 
+#des
 def hex2bin(s):
     mp = {'0': "0000", '1': "0001", '2': "0010", '3': "0011",
           '4': "0100", '5': "0101", '6': "0110", '7': "0111",
@@ -886,6 +890,7 @@ print("Ciphertext:", ciphertext)
 decrypted_text = decrypt(ciphertext, round_keys)
 print("Decrypted Text:", decrypted_text)
 
+#des
 def hex2bin(s):
     mp = {'0': "0000", '1': "0001", '2': "0010", '3': "0011",
           '4': "0100", '5': "0101", '6': "0110", '7': "0111",
@@ -1064,6 +1069,7 @@ openssl s_client -connect example.com:443
 # ---------------------------------------------------
 openssl verify -CAfile certificate.crt certificate.crt
 
+#dont use
 openssl genpkey -algorithm RSA -out private.key -pkeyopt rsa_keygen_bits:2048
 
 openssl req -new -key private.key -out request.csr
@@ -1076,6 +1082,7 @@ openssl x509 -in certificate.crt -text -noout
 
 openssl s_client -connect example.com:443
 
+#snort
 sudo mkdir -p /etc/snort/rules
 
 sudo touch /etc/snort/rules/local.rules
@@ -1224,6 +1231,7 @@ if __name__ == "__main__":
     msg = input("Enter message: ")
     print(sha256(msg.encode('utf-8')))
 
+#sha
 import struct
 def rotr(x, n):
     return (x >> n) | (x << (32 - n)) & 0xFFFFFFFF
